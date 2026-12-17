@@ -28,6 +28,13 @@ function sprint_html(x)::String
 end
 
 
+# compat julia 1.5
+if VERSION < v"1.6"
+function Base.redirect_stdout(ioc::IOContext)
+    Base.redirect_stdout(ioc.io)
+end
+end # if
+
 macro sprint_plain(ex)
     if ex isa Expr && ex.head === :call
         quot = quote
