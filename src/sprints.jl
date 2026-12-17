@@ -28,15 +28,20 @@ function sprint_html(x)::String
 end
 
 
-using IOCapture: IOCapture
-
 macro sprint_plain(ex)
     if ex isa Expr && ex.head === :call
         quot = quote
-            captured = $IOCapture.capture(; color = false) do
-                $ex
+            fname = tempname()
+            old_stdout = Base.stdout
+            open(fname, "w") do fout
+                ioc = IOContext(fout, :color => false)
+                redirect_stdout(ioc) do
+                    $ex
+                end
             end
-            captured.output::String
+            redirect_stdout(old_stdout)
+            output = read(fname, String)
+            return output::String
         end
         esc(quot)
     else
@@ -50,10 +55,17 @@ end
 macro sprint_colored(ex)
     if ex isa Expr && ex.head === :call
         quot = quote
-            captured = $IOCapture.capture(; color = true) do
-                $ex
+            fname = tempname()
+            old_stdout = Base.stdout
+            open(fname, "w") do fout
+                ioc = IOContext(fout, :color => true)
+                redirect_stdout(ioc) do
+                    $ex
+                end
             end
-            captured.output::String
+            redirect_stdout(old_stdout)
+            output = read(fname, String)
+            return output::String
         end
         esc(quot)
     else

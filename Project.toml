@@ -13,7 +13,6 @@ Pkg = "44cfe95a-1eb2-52ea-b672-e2afdf69b78f"
 Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
 REPL = "3fa0cd96-eef1-5676-8a61-b3b8758bbffb"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
-IOCapture = "b5f81e59-6552-4d32-b1f0-c071b021bf89"
 
 [extensions]
 TestExt = "Test"
@@ -27,7 +26,6 @@ REPL         = "1.5, 1.6, 1.10, 1.11"
 Test         = "1.5, 1.6, 1.10, 1.11"
 Logging      = "1.5, 1.6, 1.10, 1.11"
 Random       = "1.5, 1.6, 1.10, 1.11"
-IOCapture    = "0.2, 1"
 julia        = "1.5"
 
 [extras]
